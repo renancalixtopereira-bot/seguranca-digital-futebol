@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goleada na Segurança Digital - Guia para a Terceira Idade</title>
+    <style>
+        /* ==========================================================================
+           1. VARIÁVEIS E CONFIGURAÇÕES GERAIS (ESTILO FUTEBOL E ACESSIBILIDADE)
+           ========================================================================== */
+        :root {
+            --verde-campo: #1b5e20;
+            --verde-grama: #2e7d32;
+            --verde-claro: #e8f5e9;
+            --amarelo-cartao: #fbc02d;
+            --vermelho-cartao: #d32f2f;
+            --azul-linha: #1565c0;
+            --brancura: #ffffff;
+            --texto-escuro: #111111;
+            --texto-suave: #333333;
+            --borda-foco: #ff9800;
+            --tamanho-fonte-base: 1.25rem; /* Fonte inicial ampliada (~20px) */
+        }
+
+        /* Suporte a modo escuro via media query do sistema ou alto contraste */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --verde-campo: #0a270d;
+                --verde-grama: #133e16;
+                --verde-claro: #1c2b1e;
+                --brancura: #1a1a1a;
+                --texto-escuro: #f5f5f5;
+                --texto-suave: #dddddd;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-size: var(--tamanho-fonte-base);
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--texto-escuro);
+            background-color: var(--verde-claro);
+            padding-bottom: 60px;
+        }
+
+        /* ==========================================================================
+           2. ACESSIBILIDADE E FOCO
+           ========================================================================== */
+        /* Estilo para leitor de tela (invisível na tela, lido por robôs) */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        /* Foco bem destacado para navegação por teclado e facilidade visual */
+        a:focus, button:focus, input:focus, details:focus {
+            outline: 4px solid var(--borda-foco) !important;
+            outline-offset: 4px;
+        }
+
+        /* ==========================================================================
+           3. CABEÇALHO E CONTROLES DE ACESSIBILIDADE
+           ========================================================================== */
+        header {
+            background-color: var(--verde-campo);
+            color: #ffffff;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            border-bottom: 8px solid var(--amarelo-cartao);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .cabecalho-conteudo {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .titulo-principal {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .subtitulo {
+            font-size: 1.3rem;
+            color: #e0e0e0;
+            margin-bottom: 1.2rem;
+        }
+
+        /* Barra de Acessibilidade */
+        .barra-acessibilidade {
+            background-color: rgba(0, 0, 0, 0.25);
+            padding: 0.8rem;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-acessibilidade {
+            background-color: #ffffff;
+            color: #000000;
+            border: 2px solid #000000;
+            padding: 0.6rem 1.2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-acessibilidade:hover {
+            background-color: var(--amarelo-cartao);
+        }
+
+        /* ==========================================================================
+           4. NAVEGAÇÃO / CAMPO DE JOGO
+           ========================================================================== */
+        nav {
+            background-color: var(--verde-grama);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .nav-lista {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .nav-lista li {
+            flex: 1 1 180px;
+            text-align: center;
+        }
+
+        .nav-lista a {
+            display: block;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 1rem 0.5rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border-bottom: 4px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .nav-lista a:hover, .nav-lista a:focus {
+            background-color: var(--verde-campo);
+            border-bottom-color: var(--amarelo-cartao);
+            color: var(--amarelo-cartao);
+        }
+
+        /* ==========================================================================
+           5. CONTEÚDO PRINCIPAL (LAYOUT)
+           ========================================================================== */
+        main {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            background: var(--brancura);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            border: 3px solid var(--verde-grama);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .titulo-secao {
+            font-size: 1.8rem;
+            color: var(--verde-campo);
+            border-bottom: 4px solid var(--verde-grama);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* ==========================================================================
+           6. COMPONENTES DE DICAS / CARDS DE FUTEBOL
+           ========================================================================== */
+        .grid-cartoes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cartao-golpe {
+            border-radius: 12px;
+            padding: 1.5rem;
+            color: #ffffff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .cartao-vermelho {
+            background-color: var(--vermelho-cartao);
+            border: 3px solid #801010;
+        }
+
+        .cartao-amarelo {
+            background-color: var(--amarelo-cartao);
+            color: #000000;
+            border: 3px solid #b78103;
+        }
+
+        .cartao-titulo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cartao-texto {
+            font-size: 1.15rem;
+            margin-bottom: 1rem;
+        }
+
+        .cartao-acao {
+            background-color: rgba(255, 255, 255, 0.95);
+            color: #000000;
+            padding: 0.8rem;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* ==========================================================================
+           7. MANUAL TÁTICO / PERGUNTAS FREQUENTES (ACORDEÃO NATIVO)
+           ========================================================================== */
+        details {
+            background-color: var(--verde-claro);
+            border: 2px solid var(--verde-grama);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            padding: 0.5rem;
+        }
+
+        summary {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--verde-campo);
+            cursor: pointer;
+            padding: 0.8rem;
+            list-style-position: inside;
+        }
+
+        summary:hover {
+            background-color: rgba(46, 125, 50, 0.1);
+            border-radius: 6px;
+        }
+
+        .resposta-tatica {
+            padding: 1rem;
+            border-top: 2px dashed var(--verde-grama);
+            margin-top: 0.5rem;
+            font-size: 1.15rem;
+            background-color: var(--brancura);
+            border-radius: 6px;
+        }
+
+        /* ==========================================================================
+           8. O VAR DO ZAP (CHECAGEM DE VERACIDADE)
+           ========================================================================== */
+        .caixa-var {
+            background-color: #e3f2fd;
+            border: 3px solid var(--azul-linha);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .lista-passos {
+            list-style-type: none;
+            counter-reset: passo-contador;
+        }
+
+        .lista-passos li {
+            counter-increment: passo-contador;
+            margin-bottom: 1.2rem;
+            position: relative;
+            padding-left: 3.5rem;
+            font-size: 1.2rem;
+        }
+
+        .lista-passos li::before {
+            content: counter(passo-contador);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background-color: var(--azul-linha);
+            color: white;
+            font-weight: bold;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        /* ==========================================================================
+           9. Tabela de Punições / Tipos de Golpes
+           ========================================================================== */
+        .tabela-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 1.15rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border: 1px solid #ccc;
+        }
+
+        th {
+            background-color: var(--verde-campo);
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        /* ==========================================================================
+           10. RODAPÉ E CONTATOS DE EMERGÊNCIA
+           ========================================================================== */
+        footer {
+            background-color: var(--verde-campo);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+            border-top: 8px solid var(--amarelo-cartao);
+        }
+
+        .emergencia-box {
+            background-color: var(--vermelho-cartao);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            max-width: 800px;
+            margin: 0 auto 1.5rem auto;
+            border: 3px solid #ffffff;
+        }
+
+        .emergencia-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .emergencia-box p {
+            font-size: 1.2rem;
+        }
+
+        .link-emergencia {
+            color: var(--amarelo-cartao);
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        /* ==========================================================================
+           11. CSS SELETOR DE TAMANHO DE FONTE (USANDO :TARGET SEM JS)
+           ========================================================================== */
+        #fonte-normal:target ~ main, #fonte-normal:target ~ header { font-size: 1.25rem; }
+        #fonte-grande:target ~ main, #fonte-grande:target ~ header { font-size: 1.5rem; }
+        #fonte-gigante:target ~ main, #fonte-gigante:target ~ header { font-size: 1.8rem; }
+
+        /* Ajuste para telas menores (Celulares) */
+        @media (max-width: 600px) {
+            .titulo-principal { font-size: 1.8rem; }
+            .subtitulo { font-size: 1.1rem; }
+            section { padding: 1.2rem; }
+            .lista-passos li { padding-left: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pontos de ancoragem para alteração do tamanho do texto sem uso de JS -->
+    <div id="fonte-normal"></div>
+    <div id="fonte-grande"></div>
+    <div id="fonte-gigante"></div>
+
+    <!-- Cabeçalho -->
+    <header role="banner">
+        <div class="cabecalho-conteudo">
+            <h1 class="titulo-principal">
+                <span>⚽</span> Goleada na Segurança Digital
+            </h1>
+            <p class="subtitulo">O seu manual tático para navegar na internet sem levar gol de placa dos golpistas!</p>
+            
+            <!-- Ferramentas de Acessibilidade -->
+            <div class="barra-acessibilidade" aria-label="Controles de acessibilidade para tamanho de texto">
+                <span><strong>Tamanho do Texto:</strong></span>
+                <a href="#fonte-normal" class="btn-acessibilidade" title="Tamanho de texto normal">A</a>
+                <a href="#fonte-grande" class="btn-acessibilidade" title="Tamanho de texto grande">A+</a>
+                <a href="#fonte-gigante" class="btn-acessibilidade" title="Tamanho de texto muito grande">A++</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menu de Navegação / Estrutura do Campo -->
+    <nav role="navigation" aria-label="Menu Principal">
+        <ul class="nav-lista">
+            <li><a href="#cartoes">🟨 Cartões Vermelhos</a></li>
+            <li><a href="#var">📺 O VAR do Zap</a></li>
+            <li><a href="#esquema">📋 Esquema Tático</a></li>
+            <li><a href="#emergencia">🚨 SOS Golpes</a></li>
+        </ul>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main id="conteudo-principal" role="main">
+
+        <!-- Apresentação do Time -->
+        <section>
+            <h2 class="titulo-secao">🏆 Bem-vindo ao Campo da Segurança!</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 1rem;">
+                Assim como no futebol, no mundo digital a melhor defesa é o conhecimento! Este aplicativo foi feito especialmente para você aprender a identificar jogadas falsas, proteger suas senhas e navegar na internet com total tranquilidade e autonomia.
+            </p>
+        </section>
+
+        <!-- Seção 1: Cartões Vermelhos (Golpes Frequentes) -->
+        <section id="cartoes">
+            <h2 class="titulo-secao">🟥 Cartão Vermelho para os Golpistas!</h2>
+            <p style="margin-bottom: 1.5rem; font-size: 1.15rem;">
+                Se você receber mensagens com estes comportamentos, **pare a jogada na hora**! É falta grave!
+            </p>
+
+            <div class="grid-cartoes">
+                <!-- Card 1 -->
+                <div class="cartao-golpe cartao-vermelho">
+                    <div>
+                        <div class="cartao-titulo">🛑 Golpe do Falso Filho</div>
+                        <p class="cartao-texto">Um número desconhecido manda mensagem no WhatsApp fingindo ser seu filho ou neto, dizendo que mudou de número e pedindo dinheiro urgente para pagar uma conta.</p>
+                    </div>
+                    <div class="cartao-acao">
+                        <strong>Defesa:</strong> Ligue imediatamente para o número ANTIGO do seu parente antes de fazer qualquer transferência!
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="cartao-golpe cartao-vermelho">
+                    <div>
+                        <div class="cartao-titulo">🛑 Falso Funcionário do Banco</div>
+                        <p class="cartao-texto">Alguém liga dizendo ser do seu banco, avisando sobre uma "compra suspeita" e pede para você confirmar sua senha ou fazer um Pix de teste.</p>
+                    </div>
+                    <div class="cartao-acao">
+                        <strong>Defesa:</strong> Desligue! O banco NUNCA liga pedindo senhas, códigos por SMS ou Pix de teste.
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="cartao-golpe cartao-amarelo">
+                    <div>
+                        <div class="cartao-titulo">⚠️ Links de Promoções Falsas</div>
+                        <p class="cartao-texto">Mensagens prometendo prêmios, cestas básicas, remédios grátis ou recadastramento da aposentadoria clicando em um link.</p>
+                    </div>
+                    <div class="cartao-acao">
+                        <strong>Defesa:</strong> Não clique! Apague a mensagem. Empresas e governo não dão prêmios por links no WhatsApp.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 2: O VAR do Zap (Verificação de Notícias e Mensagens) -->
+        <section id="var">
+            <h2 class="titulo-secao">📺 Consulta ao VAR (Árbitro de Vídeo)</h2>
+            <div class="caixa-var">
+                <p style="font-size: 1.25rem; font-weight: bold; margin-bottom: 1rem; color: #0d47a1;">
+                    Na dúvida se a mensagem recebida é verdadeira ou farsa? Siga os 3 passos do VAR do Zap:
+                </p>
+
+                <ol class="lista-passos">
+                    <li>
+                        <strong>Quem mandou?</strong>
+                        <p>É uma pessoa conhecida ou um número estranho? Se não estiver nos seus contatos, desconfie na hora.</p>
+                    </li>
+                    <li>
+                        <strong>Tem urgência excessiva?</strong>
+                        <p>Textos dizendo: <em>"Repasse urgente!"</em>, <em>"Aconteceu agora!"</em> ou <em>"Últimas horas para não perder o benefício!"</em> geralmente são falsos para causar pânico.</p>
+                    </li>
+                    <li>
+                        <strong>Cheque na Televisão ou Rádio:</strong>
+                        <p>Antes de repassar a mensagem para a família, pergunte a alguém de confiança ou veja se a notícia passou no jornal de televisão.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Seção 3: Esquema Tático (Regras de Ouro) -->
+        <section id="esquema">
+            <h2 class="titulo-secao">📋 Esquema Tático: Sua Defesa Insuperável</h2>
+            <p style="margin-bottom: 1.5rem;">Abra os itens abaixo para aprender o passo a passo da nossa tática de defesa:</p>
+
+            <details>
+                <summary>🔑 Como criar uma Senha Fortíssima (Nenhum atacante passa!)</summary>
+                <div class="resposta-tatica">
+                    <p><strong>Evite:</strong> Datas de nascimento, nome de netos ou sequências como "123456". São fáceis de adivinhar.</p>
+                    <p><strong>Faça assim:</strong> Pense em uma frase que você gosta e use as iniciais combinadas com números. Exemplo: <em>"Meu time do coração ganhou em 1982!"</em> vira a senha: <strong>MtdcG1982!</strong></p>
+                </div>
+            </details>
+
+            <details>
+                <summary>📱 Protegendo o seu WhatsApp com Cadeado Extra</summary>
+                <div class="resposta-tatica">
+                    <p>Ative a <strong>Confirmação em Duas Etapas</strong> no WhatsApp. Ela funciona como uma tranca extra no seu portão:</p>
+                    <ol style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>Abra o WhatsApp e clique nas <strong>Configurações</strong> (ou 3 pontinhos).</li>
+                        <li>Clique em <strong>Conta</strong>.</li>
+                        <li>Escolha <strong>Confirmação em duas etapas</strong> e ative.</li>
+                        <li>Crie uma senha de 6 números que você vá lembrar.</li>
+                    </ol>
+                </div>
+            </details>
+
+            <details>
+                <summary>💳 Cuidados com o PIX e Compras na Internet</summary>
+                <div class="resposta-tatica">
+                    <ul>
+                        <li>Sempre confira o <strong>NOME COMPLETO</strong> da pessoa que vai receber o Pix antes de digitar sua senha.</li>
+                        <li>Ajuste o limite do seu Pix noturno no aplicativo do banco para um valor bem baixo.</li>
+                        <li>Apenas compre em sites conhecidos que tenham a imagem de um <strong>cadeado fechado</strong> ao lado do endereço na internet.</li>
+                    </ul>
+                </div>
+            </details>
+        </section>
+
+        <!-- Seção 4: Tabela Comparativa de Situações -->
+        <section>
+            <h2 class="titulo-secao">📊 Placar do Jogo: O que Pode e o que NÃO Pode</h2>
+            <div class="tabela-container">
+                <table summary="Tabela comparativa entre ações seguras e ações perigosas no uso da internet">
+                    <thead>
+                        <tr>
+                            <th scope="col">Situação</th>
+                            <th scope="col">Jogada Errada (Gol contra) ❌</th>
+                            <th scope="col">Jogada Certa (Golaço) ⚽</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Mensagem com Link</strong></td>
+                            <td>Clicar direto sem saber de quem é.</td>
+                            <td>Apagar a mensagem ou perguntar a um familiar.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ligação do Banco</strong></td>
+                            <td>Falar a senha ou código digitado no celular.</td>
+                            <td>Desligar o telefone e ir até a agência ou ligar no número impresso no cartão.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Senha de Aplicativos</strong></td>
+                            <td>Anotar a senha num papel colado atrás do celular.</td>
+                            <td>Guardar num caderno seguro em casa, longe do celular.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Seção 5: SOS e Emergência -->
+        <section id="emergencia" style="border-color: var(--vermelho-cartao);">
+            <h2 class="titulo-secao" style="color: var(--vermelho-cartao); border-bottom-color: var(--vermelho-cartao);">
+                🚨 SOS Golpes: O que fazer se levar um "Gol"?
+            </h2>
+            <p style="font-size: 1.2rem; margin-bottom: 1.5rem;">
+                Não entre em pânico e não tenha vergonha. Qualquer pessoa pode ser vítima! Siga o protocolo imediato:
+            </p>
+
+            <div class="emergencia-box">
+                <h3>1º Passo: Avise o seu Banco</h3>
+                <p>Ligue para o número oficial do seu banco (número atrás do seu cartão) e peça o bloqueio das senhas e da conta.</p>
+            </div>
+
+            <div class="emergencia-box" style="background-color: #0d47a1;">
+                <h3>2º Passo: Registre o Boletim de Ocorrência (B.O.)</h3>
+                <p>Procure a Delegacia de Polícia mais próxima ou peça ajuda a um familiar para registrar o B.O. pela internet na Polícia Civil do seu Estado.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé do Aplicativo -->
+    <footer role="contentinfo">
+        <p style="font-size: 1.2rem; margin-bottom: 0.5rem;"><strong>Goleada na Segurança Digital</strong></p>
+        <p>Um aplicativo educacional focado na acessibilidade, proteção e bem-estar dos nossos campeões da Terceira Idade. 👵👴⚽</p>
+        <p style="margin-top: 1rem; font-size: 0.95rem; opacity: 0.8;">
+            Desenvolvido exclusivamente com HTML e CSS para alta velocidade e fácil acesso.
+        </p>
+    </footer>
+
+</body>
+</html>
